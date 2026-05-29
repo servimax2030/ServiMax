@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servimax - Centro de Impresión, Copias y Papelería</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #f8f9fa; color: #333; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #1a3a6e; border-radius: 4px; }
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.1); z-index: 1000; padding: 10px 0; transition: all 0.3s ease; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .nav-logo { display: flex; align-items: center; gap: 10px; }
+        .nav-logo img { height: 50px; width: auto; border-radius: 50%; }
+        .nav-logo span { font-size: 1.4rem; font-weight: 700; color: #1a3a6e; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 500; font-size: 0.95rem; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #1a3a6e; transition: width 0.3s; }
+        .nav-links a:hover { color: #1a3a6e; }
+        .nav-links a:hover::after { width: 100%; }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; color: #1a3a6e; cursor: pointer; }
+        .hero { margin-top: 70px; position: relative; min-height: 85vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0d2137 0%, #1a3a6e 50%, #2a5a9e 100%); z-index: -2; }
+        .hero-particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .particle { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.1); animation: float 15s infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; } 50% { transform: translateY(-100px) rotate(180deg); opacity: 0.6; } }
+        .hero-content { text-align: center; color: white; z-index: 1; padding: 20px; max-width: 900px; }
+        .hero-logo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,0.3); box-shadow: 0 10px 40px rgba(0,0,0,0.3); margin-bottom: 25px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+        .hero-subtitle { font-size: 1.3rem; font-weight: 300; margin-bottom: 15px; opacity: 0.9; }
+        .hero-tagline { font-size: 1.1rem; font-weight: 500; margin-bottom: 30px; opacity: 0.85; letter-spacing: 2px; text-transform: uppercase; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 14px 35px; border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; }
+        .btn-primary { background: white; color: #1a3a6e; border: 2px solid white; }
+        .btn-primary:hover { background: transparent; color: white; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,255,255,0.2); }
+        .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); }
+        .btn-outline:hover { background: white; color: #1a3a6e; border-color: white; transform: translateY(-3px); }
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; font-weight: 700; color: #1a3a6e; margin-bottom: 15px; position: relative; display: inline-block; }
+        .section-title h2::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: linear-gradient(90deg, #1a3a6e, #2a5a9e); border-radius: 2px; }
+        .section-title p { color: #666; font-size: 1.1rem; margin-top: 20px; }
+        .services-section { background: white; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: white; border-radius: 20px; padding: 35px 25px; text-align: center; box-shadow: 0 5px 25px rgba(0,0,0,0.08); transition: all 0.4s ease; border: 1px solid #f0f0f0; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #1a3a6e, #2a5a9e); transform: scaleX(0); transition: transform 0.4s ease; }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(26, 58, 110, 0.15); }
+        .service-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #1a3a6e, #2a5a9e); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem; color: white; transition: transform 0.3s; }
+        .service-card:hover .service-icon { transform: rotate(360deg) scale(1.1); }
+        .service-card h3 { font-size: 1.3rem; color: #1a3a6e; margin-bottom: 12px; font-weight: 600; }
+        .service-card p { color: #666; font-size: 0.95rem; line-height: 1.6; }
+        .about-section { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-image { position: relative; }
+        .about-image img { width: 100%; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+        .about-image::after { content: ''; position: absolute; top: 20px; left: 20px; width: 100%; height: 100%; border: 3px solid #1a3a6e; border-radius: 20px; z-index: -1; }
+        .about-text h3 { font-size: 2rem; color: #1a3a6e; margin-bottom: 20px; font-weight: 700; }
+        .about-text p { color: #555; line-height: 1.8; margin-bottom: 20px; font-size: 1rem; }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .about-feature { display: flex; align-items: center; gap: 10px; color: #1a3a6e; font-weight: 500; }
+        .about-feature i { color: #2a5a9e; font-size: 1.2rem; }
+        .schedule-section { background: linear-gradient(135deg, #1a3a6e 0%, #0d2137 100%); color: white; text-align: center; }
+        .schedule-section .section-title h2 { color: white; }
+        .schedule-section .section-title h2::after { background: white; }
+        .schedule-section .section-title p { color: rgba(255,255,255,0.8); }
+        .schedule-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 40px; }
+        .schedule-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 30px; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease; }
+        .schedule-card:hover { background: rgba(255,255,255,0.2); transform: translateY(-5px); }
+        .schedule-card .day { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+        .schedule-card .time { font-size: 1.5rem; font-weight: 700; }
+        .schedule-card .time-note { font-size: 0.9rem; opacity: 0.8; margin-top: 5px; }
+        .schedule-card i { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.9; }
+        .location-section { background: white; }
+        .location-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .location-info { padding: 20px; }
+        .location-info h3 { font-size: 1.8rem; color: #1a3a6e; margin-bottom: 20px; }
+        .location-detail { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 15px; transition: all 0.3s ease; }
+        .location-detail:hover { background: #e9ecef; transform: translateX(5px); }
+        .location-detail i { font-size: 1.5rem; color: #1a3a6e; margin-top: 3px; }
+        .location-detail div strong { color: #1a3a6e; display: block; margin-bottom: 5px; }
+        .location-detail div p { color: #555; font-size: 0.95rem; line-height: 1.5; }
+        .location-map { border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.15); height: 100%; min-height: 350px; }
+        .location-map iframe { width: 100%; height: 100%; min-height: 350px; border: none; border-radius: 20px; }
+        .contact-section { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .contact-card { background: white; border-radius: 20px; padding: 35px 25px; text-align: center; transition: all 0.3s ease; border: 2px solid transparent; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .contact-card:hover { border-color: #1a3a6e; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(26, 58, 110, 0.1); }
+        .contact-icon { width: 70px; height: 70px; background: linear-gradient(135deg, #1a3a6e, #2a5a9e); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem; color: white; }
+        .contact-card h3 { font-size: 1.2rem; color: #1a3a6e; margin-bottom: 10px; }
+        .contact-card a, .contact-card p { color: #555; text-decoration: none; font-size: 1rem; transition: color 0.3s; }
+        .contact-card a:hover { color: #1a3a6e; }
+        .footer { background: #0d2137; color: white; padding: 50px 20px 20px; text-align: center; }
+        .footer-content { max-width: 1200px; margin: 0 auto; }
+        .footer-logo { width: 100px; height: 100px; border-radius: 50%; margin-bottom: 20px; border: 3px solid rgba(255,255,255,0.2); }
+        .footer h3 { font-size: 1.8rem; margin-bottom: 10px; }
+        .footer p { opacity: 0.8; margin-bottom: 25px; }
+        .footer-address { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; max-width: 500px; margin: 0 auto 25px; display: flex; align-items: center; gap: 15px; justify-content: center; }
+        .footer-address i { font-size: 1.5rem; color: #2a5a9e; }
+        .footer-address p { margin: 0; text-align: left; font-size: 0.95rem; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 30px; }
+        .social-links a { width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; transition: all 0.3s ease; text-decoration: none; }
+        .social-links a:hover { background: white; color: #1a3a6e; transform: translateY(-5px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 20px; font-size: 0.9rem; opacity: 0.7; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); z-index: 999; transition: all 0.3s ease; text-decoration: none; animation: bounce 2s infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6); }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .about-content { grid-template-columns: 1fr; }
+            .about-image::after { display: none; }
+            .section-title h2 { font-size: 1.8rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 200px; text-align: center; }
+            .location-content { grid-template-columns: 1fr; }
+            .location-map { min-height: 300px; }
+            .location-map iframe { min-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.png" alt="Servimax Logo">
+                <span>Servimax</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#horario">Horario</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <img src="logo.png" alt="Servimax Logo" class="hero-logo">
+            <h1>Servimax</h1>
+            <p class="hero-subtitle">Centro de Impresión, Copias y Papelería</p>
+            <p class="hero-tagline">A tu servicio siempre</p>
+            <div class="hero-buttons">
+                <a href="#servicios" class="btn btn-primary">Ver Servicios</a>
+                <a href="#contacto" class="btn btn-outline">Contáctanos</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section services-section" id="servicios">
+        <div class="section-title fade-in">
+            <h2>Nuestros Servicios</h2>
+            <p>Todo lo que necesitas en un solo lugar</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-print"></i></div>
+                <h3>Impresión</h3>
+                <p>Impresión a color y en blanco y negro de alta calidad para todos tus documentos, fotos y proyectos.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-copy"></i></div>
+                <h3>Fotocopias</h3>
+                <p>Copias rápidas y nítidas de documentos, libros, planos y cualquier material que necesites reproducir.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-book"></i></div>
+                <h3>Encuadernación</h3>
+                <p>Encuadernación profesional con espiral, térmica o encolada para darle el mejor acabado a tus trabajos.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-pencil-alt"></i></div>
+                <h3>Material Escolar</h3>
+                <p>Amplia variedad de útiles escolares, cuadernos, lápices, marcadores y todo para el regreso a clases.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Artículos de Oficina</h3>
+                <p>Papel, carpetas, clips, grapadoras, cintas adhesivas y todo el material necesario para tu oficina.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-file-alt"></i></div>
+                <h3>Plastificación</h3>
+                <p>Plastificación de documentos, credenciales, fotografías y tarjetas para protegerlos del desgaste.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about-section" id="nosotros">
+        <div class="section-title fade-in">
+            <h2>Sobre Nosotros</h2>
+            <p>Conoce nuestra historia y compromiso</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image fade-in">
+                <img src="banner.png" alt="Servimax Banner">
+            </div>
+            <div class="about-text fade-in">
+                <h3>Tu aliado en impresión y papelería</h3>
+                <p>En <strong>Servimax</strong> nos dedicamos a brindarte los mejores servicios de impresión, copias y papelería. Con años de experiencia, hemos construido una reputación basada en la calidad, rapidez y atención personalizada.</p>
+                <p>Nuestro compromiso es ofrecerte soluciones prácticas y eficientes para tus necesidades académicas, profesionales y personales. Desde una simple copia hasta proyectos de gran envergadura, estamos aquí para ayudarte.</p>
+                <div class="about-features">
+                    <div class="about-feature"><i class="fas fa-check-circle"></i><span>Calidad garantizada</span></div>
+                    <div class="about-feature"><i class="fas fa-check-circle"></i><span>Atención rápida</span></div>
+                    <div class="about-feature"><i class="fas fa-check-circle"></i><span>Precios accesibles</span></div>
+                    <div class="about-feature"><i class="fas fa-check-circle"></i><span>Amplio inventario</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section schedule-section" id="horario">
+        <div class="section-title fade-in">
+            <h2>Horario de Atención</h2>
+            <p>Estamos aquí para servirte en estos horarios</p>
+        </div>
+        <div class="schedule-cards">
+            <div class="schedule-card fade-in">
+                <i class="fas fa-calendar-day"></i>
+                <div class="day">Lunes a Sábado</div>
+                <div class="time">8:00 AM - 8:00 PM</div>
+                <div class="time-note">Horario extendido para tu comodidad</div>
+            </div>
+            <div class="schedule-card fade-in">
+                <i class="fas fa-sun"></i>
+                <div class="day">Domingo</div>
+                <div class="time">8:00 AM - 7:30 PM</div>
+                <div class="time-note">También abrimos los domingos</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section location-section" id="ubicacion">
+        <div class="section-title fade-in">
+            <h2>Ubicación</h2>
+            <p>Encuéntranos fácilmente</p>
+        </div>
+        <div class="location-content">
+            <div class="location-info fade-in">
+                <h3>¿Dónde estamos?</h3>
+                <div class="location-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div><strong>Dirección</strong><p>C/Zacarias Reyes Ledezma S/Villa Cerro, Higüey, República Dominicana</p></div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-clock"></i>
+                    <div><strong>Horario</strong><p>Lunes a Sábado: 8:00 AM - 8:00 PM<br>Domingo: 8:00 AM - 7:30 PM</p></div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-phone"></i>
+                    <div><strong>Teléfono</strong><p>849-519-9009</p></div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-envelope"></i>
+                    <div><strong>Correo</strong><p>servimax2030@gmail.com</p></div>
+                </div>
+            </div>
+            <div class="location-map fade-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30215.5!2d-68.715!3d18.615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDM2JzU0LjAiTiA2OMKwNDInNTQuMCJX!5e0!3m2!1ses!2sdo!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact-section" id="contacto">
+        <div class="section-title fade-in">
+            <h2>Contáctanos</h2>
+            <p>Estamos a tu disposición, contáctanos por cualquier medio</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card fade-in">
+                <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/18495199009" target="_blank">849-519-9009</a>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Correo Electrónico</h3>
+                <a href="mailto:servimax2030@gmail.com">servimax2030@gmail.com</a>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+                <h3>Instagram</h3>
+                <a href="https://instagram.com/Servimax_2030" target="_blank">@Servimax_2030</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="logo.png" alt="Servimax Logo" class="footer-logo">
+            <h3>Servimax</h3>
+            <p>Centro de Impresión, Copias y Papelería - A tu servicio siempre</p>
+            <div class="footer-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <p><strong>C/Zacarias Reyes Ledezma S/Villa Cerro</strong><br>Higüey, República Dominicana</p>
+            </div>
+            <div class="social-links">
+                <a href="https://wa.me/18495199009" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/Servimax_2030" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:servimax2030@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Servimax. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/18495199009" class="whatsapp-float" target="_blank" title="Contáctanos por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('navLinks').classList.remove('active'); }
+            });
+        });
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.style.boxShadow = window.scrollY > 50 ? '0 2px 30px rgba(0,0,0,0.15)' : '0 2px 20px rgba(0,0,0,0.1)';
+        });
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 100 + 50;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html
